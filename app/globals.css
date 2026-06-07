@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --background: #FAFAFA;
+  --foreground: #171717;
+  --primary: #FA96AE; /* 앱의 기본 색상 */
+}
+
+/* TJ Joy of Singing - Light */
+@font-face {
+  font-family: 'TJJoyOfSinging';
+  src: url('/fonts/TJJoyofsingingL.otf') format('opentype');
+  font-weight: 300; /* Light */
+  font-style: normal;
+}
+
+/* TJ Joy of Singing - Bold */
+@font-face {
+  font-family: 'TJJoyOfSinging';
+  src: url('/fonts/TJJoyofsingingB.otf') format('opentype');
+  font-weight: 700; /* Bold */
+  font-style: normal;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary); /* @theme에서도 사용할 수 있도록 추가 */
+  /* 기본 sans 폰트를 TJJoyOfSinging으로 설정하고, 기본 웨이트를 Light (300)로 지정 */
+  --font-sans: 'TJJoyOfSinging', var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    --primary: #FA96AE; /* 다크 모드에서도 동일한 primary 유지 (필요시 변경) */
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* body의 기본 폰트 패밀리 및 웨이트 설정 */
+  font-family: 'TJJoyOfSinging', Arial, Helvetica, sans-serif;
+  font-weight: 300; /* 기본 폰트 웨이트를 Light로 설정 */
+}
